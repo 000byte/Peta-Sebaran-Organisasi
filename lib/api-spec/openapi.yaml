@@ -3,13 +3,22 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Peta SPPG, KDMP, dan Kegiatan Organisasi
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: sppg
+    description: SPPG (Satuan Pendidikan Pemangku Generasi) operations
+  - name: kdmp
+    description: KDMP (Kelompok Doa Masyarakat Peduli) operations
+  - name: kegiatan
+    description: Kegiatan organisasi operations
+  - name: statistik
+    description: Statistics and summaries
+
 paths:
   /healthz:
     get:
@@ -24,6 +33,317 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /sppg:
+    get:
+      operationId: listSppg
+      tags: [sppg]
+      summary: List all SPPG locations
+      responses:
+        "200":
+          description: List of SPPG
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sppg"
+    post:
+      operationId: createSppg
+      tags: [sppg]
+      summary: Create a new SPPG
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SppgInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sppg"
+
+  /sppg/{id}:
+    get:
+      operationId: getSppg
+      tags: [sppg]
+      summary: Get SPPG by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SPPG detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sppg"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateSppg
+      tags: [sppg]
+      summary: Update SPPG
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SppgUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sppg"
+    delete:
+      operationId: deleteSppg
+      tags: [sppg]
+      summary: Delete SPPG
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /kdmp:
+    get:
+      operationId: listKdmp
+      tags: [kdmp]
+      summary: List all KDMP locations
+      responses:
+        "200":
+          description: List of KDMP
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Kdmp"
+    post:
+      operationId: createKdmp
+      tags: [kdmp]
+      summary: Create a new KDMP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KdmpInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kdmp"
+
+  /kdmp/{id}:
+    get:
+      operationId: getKdmp
+      tags: [kdmp]
+      summary: Get KDMP by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: KDMP detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kdmp"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateKdmp
+      tags: [kdmp]
+      summary: Update KDMP
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KdmpUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kdmp"
+    delete:
+      operationId: deleteKdmp
+      tags: [kdmp]
+      summary: Delete KDMP
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /kegiatan:
+    get:
+      operationId: listKegiatan
+      tags: [kegiatan]
+      summary: List all kegiatan
+      responses:
+        "200":
+          description: List of kegiatan
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Kegiatan"
+    post:
+      operationId: createKegiatan
+      tags: [kegiatan]
+      summary: Create a new kegiatan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KegiatanInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kegiatan"
+
+  /kegiatan/{id}:
+    get:
+      operationId: getKegiatan
+      tags: [kegiatan]
+      summary: Get kegiatan by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Kegiatan detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kegiatan"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateKegiatan
+      tags: [kegiatan]
+      summary: Update kegiatan
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KegiatanUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kegiatan"
+    delete:
+      operationId: deleteKegiatan
+      tags: [kegiatan]
+      summary: Delete kegiatan
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /statistik/ringkasan:
+    get:
+      operationId: getStatistikRingkasan
+      tags: [statistik]
+      summary: Get overall statistics summary for bento grid
+      responses:
+        "200":
+          description: Summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatistikRingkasan"
+
+  /statistik/per-wilayah:
+    get:
+      operationId: getStatistikPerWilayah
+      tags: [statistik]
+      summary: Get statistics grouped by wilayah/region
+      responses:
+        "200":
+          description: Per-wilayah stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StatistikWilayah"
+
+  /statistik/kegiatan-terbaru:
+    get:
+      operationId: getKegiatanTerbaru
+      tags: [statistik]
+      summary: Get recent kegiatan activity feed
+      responses:
+        "200":
+          description: Recent kegiatan list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Kegiatan"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +354,423 @@ components:
       required:
         - status
 
+    Sppg:
+      type: object
+      required:
+        - id
+        - nama
+        - wilayah
+        - kecamatan
+        - kelurahan
+        - latitude
+        - longitude
+        - status
+        - jumlahAnggota
+        - tanggalBerdiri
+        - createdAt
+      properties:
+        id:
+          type: integer
+        nama:
+          type: string
+        wilayah:
+          type: string
+        kecamatan:
+          type: string
+        kelurahan:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: string
+          enum: [aktif, tidak_aktif, persiapan]
+        jumlahAnggota:
+          type: integer
+        tanggalBerdiri:
+          type: string
+          format: date
+        deskripsi:
+          type: ["string", "null"]
+        kontak:
+          type: ["string", "null"]
+        ketua:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    SppgInput:
+      type: object
+      required:
+        - nama
+        - wilayah
+        - kecamatan
+        - kelurahan
+        - latitude
+        - longitude
+        - status
+        - jumlahAnggota
+        - tanggalBerdiri
+      properties:
+        nama:
+          type: string
+        wilayah:
+          type: string
+        kecamatan:
+          type: string
+        kelurahan:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: string
+          enum: [aktif, tidak_aktif, persiapan]
+        jumlahAnggota:
+          type: integer
+        tanggalBerdiri:
+          type: string
+          format: date
+        deskripsi:
+          type: string
+        kontak:
+          type: string
+        ketua:
+          type: string
+
+    SppgUpdate:
+      type: object
+      properties:
+        nama:
+          type: string
+        wilayah:
+          type: string
+        kecamatan:
+          type: string
+        kelurahan:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: string
+          enum: [aktif, tidak_aktif, persiapan]
+        jumlahAnggota:
+          type: integer
+        tanggalBerdiri:
+          type: string
+          format: date
+        deskripsi:
+          type: string
+        kontak:
+          type: string
+        ketua:
+          type: string
+
+    Kdmp:
+      type: object
+      required:
+        - id
+        - nama
+        - wilayah
+        - kecamatan
+        - kelurahan
+        - latitude
+        - longitude
+        - status
+        - jumlahAnggota
+        - tanggalBerdiri
+        - createdAt
+      properties:
+        id:
+          type: integer
+        nama:
+          type: string
+        wilayah:
+          type: string
+        kecamatan:
+          type: string
+        kelurahan:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: string
+          enum: [aktif, tidak_aktif, persiapan]
+        jumlahAnggota:
+          type: integer
+        tanggalBerdiri:
+          type: string
+          format: date
+        deskripsi:
+          type: ["string", "null"]
+        kontak:
+          type: ["string", "null"]
+        ketua:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    KdmpInput:
+      type: object
+      required:
+        - nama
+        - wilayah
+        - kecamatan
+        - kelurahan
+        - latitude
+        - longitude
+        - status
+        - jumlahAnggota
+        - tanggalBerdiri
+      properties:
+        nama:
+          type: string
+        wilayah:
+          type: string
+        kecamatan:
+          type: string
+        kelurahan:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: string
+          enum: [aktif, tidak_aktif, persiapan]
+        jumlahAnggota:
+          type: integer
+        tanggalBerdiri:
+          type: string
+          format: date
+        deskripsi:
+          type: string
+        kontak:
+          type: string
+        ketua:
+          type: string
+
+    KdmpUpdate:
+      type: object
+      properties:
+        nama:
+          type: string
+        wilayah:
+          type: string
+        kecamatan:
+          type: string
+        kelurahan:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        status:
+          type: string
+          enum: [aktif, tidak_aktif, persiapan]
+        jumlahAnggota:
+          type: integer
+        tanggalBerdiri:
+          type: string
+          format: date
+        deskripsi:
+          type: string
+        kontak:
+          type: string
+        ketua:
+          type: string
+
+    Kegiatan:
+      type: object
+      required:
+        - id
+        - nama
+        - jenis
+        - wilayah
+        - lokasi
+        - latitude
+        - longitude
+        - tanggal
+        - status
+        - peserta
+        - createdAt
+      properties:
+        id:
+          type: integer
+        nama:
+          type: string
+        jenis:
+          type: string
+          enum: [pelatihan, rapat, bakti_sosial, penyuluhan, lomba, lainnya]
+        wilayah:
+          type: string
+        lokasi:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        tanggal:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [direncanakan, berlangsung, selesai, dibatalkan]
+        peserta:
+          type: integer
+        deskripsi:
+          type: ["string", "null"]
+        penyelenggara:
+          type: ["string", "null"]
+        sppgId:
+          type: ["integer", "null"]
+        kdmpId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    KegiatanInput:
+      type: object
+      required:
+        - nama
+        - jenis
+        - wilayah
+        - lokasi
+        - latitude
+        - longitude
+        - tanggal
+        - status
+        - peserta
+      properties:
+        nama:
+          type: string
+        jenis:
+          type: string
+          enum: [pelatihan, rapat, bakti_sosial, penyuluhan, lomba, lainnya]
+        wilayah:
+          type: string
+        lokasi:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        tanggal:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [direncanakan, berlangsung, selesai, dibatalkan]
+        peserta:
+          type: integer
+        deskripsi:
+          type: string
+        penyelenggara:
+          type: string
+        sppgId:
+          type: integer
+        kdmpId:
+          type: integer
+
+    KegiatanUpdate:
+      type: object
+      properties:
+        nama:
+          type: string
+        jenis:
+          type: string
+          enum: [pelatihan, rapat, bakti_sosial, penyuluhan, lomba, lainnya]
+        wilayah:
+          type: string
+        lokasi:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        tanggal:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [direncanakan, berlangsung, selesai, dibatalkan]
+        peserta:
+          type: integer
+        deskripsi:
+          type: string
+        penyelenggara:
+          type: string
+        sppgId:
+          type: integer
+        kdmpId:
+          type: integer
+
+    StatistikRingkasan:
+      type: object
+      required:
+        - totalSppg
+        - totalKdmp
+        - totalKegiatan
+        - sppgAktif
+        - kdmpAktif
+        - kegiatanBulanIni
+        - totalAnggotaSppg
+        - totalAnggotaKdmp
+        - totalPesertaKegiatan
+        - kegiatanSelesai
+        - kegiatanBerlangsung
+        - kegiatanDirencanakan
+      properties:
+        totalSppg:
+          type: integer
+        totalKdmp:
+          type: integer
+        totalKegiatan:
+          type: integer
+        sppgAktif:
+          type: integer
+        kdmpAktif:
+          type: integer
+        kegiatanBulanIni:
+          type: integer
+        totalAnggotaSppg:
+          type: integer
+        totalAnggotaKdmp:
+          type: integer
+        totalPesertaKegiatan:
+          type: integer
+        kegiatanSelesai:
+          type: integer
+        kegiatanBerlangsung:
+          type: integer
+        kegiatanDirencanakan:
+          type: integer
+
+    StatistikWilayah:
+      type: object
+      required:
+        - wilayah
+        - jumlahSppg
+        - jumlahKdmp
+        - jumlahKegiatan
+        - totalAnggota
+      properties:
+        wilayah:
+          type: string
+        jumlahSppg:
+          type: integer
+        jumlahKdmp:
+          type: integer
+        jumlahKegiatan:
+          type: integer
+        totalAnggota:
+          type: integer
