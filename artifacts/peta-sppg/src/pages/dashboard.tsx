@@ -1,6 +1,6 @@
 import { useListSppg, useListKdmp, useListKegiatan, useGetStatistikRingkasan, useGetStatistikPerWilayah, useGetKegiatanTerbaru } from "@workspace/api-client-react";
 import InteractiveMap from "@/components/interactive-map";
-import { Building2, Users, CalendarDays, TrendingUp, Activity, MapPin, CheckCircle2, Clock, AlertCircle } from "lucide-react";
+import { Building2, Users, CalendarDays, ArrowRight, Activity, MapPin, CheckCircle2, Clock, AlertCircle } from "lucide-react";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
 
@@ -87,19 +87,22 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Total Anggota */}
-        <div data-testid="stat-total-anggota" className="bg-card border border-card-border rounded-2xl p-5 flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+        {/* Kegiatan Lainnya */}
+        <Link href="/kegiatan" data-testid="stat-kegiatan-lainnya" className="bg-card border border-card-border rounded-2xl p-5 flex flex-col gap-3 shadow-sm hover:shadow-md hover:border-primary/40 transition-all group">
           <div className="flex items-center justify-between">
             <div className="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center">
-              <TrendingUp className="w-4.5 h-4.5 text-violet-600 dark:text-violet-400" />
+              <ArrowRight className="w-4.5 h-4.5 text-violet-600 dark:text-violet-400" />
             </div>
-            <span className="text-xs font-medium text-muted-foreground">peserta kegiatan</span>
+            <span className="text-xs font-medium text-muted-foreground">{stats?.kegiatanDirencanakan ?? 0} direncanakan</span>
           </div>
-          <div>
-            <p className="text-3xl font-bold text-foreground tabular-nums">{(stats?.totalAnggotaSppg ?? 0) + (stats?.totalAnggotaKdmp ?? 0)}</p>
-            <p className="text-sm text-muted-foreground">Total Anggota</p>
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-3xl font-bold text-foreground tabular-nums">{stats?.totalKegiatan ?? 0}</p>
+              <p className="text-sm text-muted-foreground">Kegiatan Lainnya</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all mb-1" />
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Map + Side stats */}
